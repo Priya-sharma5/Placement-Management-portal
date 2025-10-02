@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+   
+    <title>Student Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            transition: all 0.3s ease;
+        }
+    
+        .container {
+            max-width: 900px;
+            margin-left: 250px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            flex-grow: 1;
+            transition: margin-left 0.3s ease;
+        }
+    
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    
+        .greeting {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ff6600;
+        }
+    
+        .job-card {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin: 9px;
+        }
+    
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+    
+        .job-title {
+            margin: 0 0 10px;
+            font-size: 20px;
+            color: #ff6600;
+        }
+        h3{
+            color: #e65c00;
+        }
+        .apply-button {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #ff6600;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+    
+        .apply-button:hover {
+            background-color: #e65c00;
+        }
+    
+        .logout-button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: white;
+            background-color: #dc3545;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 140px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+    
+        .logout-button:hover {
+            background-color: #c82333;
+        }
+    
+        /* Left Sidebar Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            transition: width 0.3s ease;
+        }
+    
+        .navbar-logo a {
+            text-decoration: none;
+            color: #ff6600;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+    
+        .navbar-links {
+            list-style: none;
+            margin-top: 50px;
+        }
+    
+        .navbar-links li {
+            margin-bottom: 20px;
+        }
+       
+        .navbar-links li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+    
+        .navbar-links li a:hover {
+            color: #ff6600;
+        }
+    
+        .navbar-footer {
+            margin-top: auto;
+            text-align: center;
+            color: white;
+        }
+    
+        /* Hamburger Icon for Mobile */
+        .hamburger {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+        }
+    
+        /* Toggle Sidebar on Mobile */
+        .sidebar-hidden {
+            width: 0 !important;
+            visibility: hidden;
+        }
+    
+        .container {
+            margin-left: 250px;
+            transition: margin-left 0.3s ease;
+        }
+        p{
+            color: black;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                left: 0;
+                top: 0;
+                display: none;
+            }
+    
+            .navbar.open {
+                display: block;
+            }
+    
+            .container {
+                margin-left: 0;
+                margin-top: 120px;
+            }
+    
+            .hamburger {
+                display: block;
+            }
+    
+            .navbar-links {
+                display: none;
+            }
+    
+            .navbar.open .navbar-links {
+                display: block;
+                text-align: center;
+            }
+    
+            .navbar-links li {
+                margin-bottom: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+    
+    <body>
+        <div class="hamburger" id="navbarToggle" onclick="toggleSidebar()">&#9776;</div>
+        <nav class="navbar">
+            <div class="navbar-logo">
+                <a href="/">My Dashboard</a>
+            </div>
+            <ul class="navbar-links">
+                <li><a href="/profile">My Profile</a></li>
+                <li><a href="/appliedjobs">Applied Jobs</a></li>
+                <li><a href="/interviewed-jobs">Interviewed</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+            <div class="navbar-footer">
+                <p>&copy; 2024 Smart Placement System</p>
+            </div>
+        </nav>
+    
+        <div class="container">
+            <div class="greeting">
+                <h2>Hello, <%= user.username %>! Welcome to your dashboard.</h2>
+            </div>
+            <h2>Available Job Postings</h2>
+            <div class="job-list">
+                <% jobs.forEach(job => { %>
+                    <div class="job-card">
+                        <h3 class="job-title"><%= job.title %></h3>
+                        <h3 class="job-company"><%= job.company %></h3>
+                        <p class="job-description"><%= job.description %></p>
+                        <p>Salary range:</p><p class="job-salary"><%= job.salary %></p>
+                        
+                        <% if (appliedJobs.includes(job._id.toString())) { %>
+                            <span class="applied">You have applied for this job.</span>
+                        <% } else { %>
+                            <button 
+                                onclick="applyToJob('<%= job._id %>', '<%= user._id %>')" 
+                                class="apply-button">
+                                Apply
+                            </button>
+                        <% } %>
+                        
+                        <div class="job-applicants"><%= job.applicants.length %> applicants</div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    
+    </body>
+    
+    <script>
+        async function applyToJob(jobId, userId) {
+            try {
+                const response = await fetch(`/apply/${jobId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ userId }),
+                });
+    
+                const data = await response.json();
+    
+                if (response.ok) {
+                    alert(data.message); 
+                    document.querySelector(`button[onclick="applyToJob('${jobId}', '${userId}')"]`).disabled = true;
+                    document.querySelector(`button[onclick="applyToJob('${jobId}', '${userId}')"]`).textContent = 'Applied';
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Error applying to job:', error);
+            }
+        }
+    
+        function toggleSidebar() {
+            const navbar = document.querySelector('.navbar');
+            const container = document.querySelector('.container');
+            navbar.classList.toggle('open'); // Toggle the sidebar visibility
+            container.classList.toggle('sidebar-open'); // Shift the content to the right
+        }
+    </script>
+    
+
+</html>

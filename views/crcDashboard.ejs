@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRC Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #2C3E50, #1A252F);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background-color: #f39c12; /* Orange color */
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand img {
+            width: 80px;  /* Adjust the logo size */
+            height: auto;
+            margin-right: 10px;
+        }
+        .navbar-brand span {
+            color: #fff;
+            font-weight: 600;
+        }
+        .navbar-nav .nav-link {
+            color: #fff;
+            font-weight: 500;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #f39c12; /* Orange color */
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 80px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        h1, h2, h3 {
+            color: #f39c12; /* Orange color */
+            font-weight: 600;
+        }
+        .form-group label {
+            color: #fff;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #f39c12, #ff7043);
+            border-color: #f39c12;
+            color: #fff;
+            font-weight: 400;
+            width: 150px;
+            margin: 8px;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #ff7043, #f39c12);
+            border-color: #ff7043;
+        }
+        .btn-danger {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #e22f2f;
+            border-color: #e22f2f;
+        }
+        table {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        th {
+            background: #f39c12; /* Orange color */
+            color: #fff;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #f39c12; /* Orange color */
+            color: black;
+            font-weight: 600;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .logout-btn {
+            background-color: #f39c12; /* Orange color */
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .logout-btn:hover {
+            background-color: #f39c12; /* Orange color */
+        }
+        .btnn{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        p {
+            color: black;
+            font-weight: bold;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="https://i.imgur.com/NfTte8r.jpeg" alt="Logo">
+                <span>CRC Dashboard</span>
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="text-center">Welcome to the CRC Dashboard!</h1>
+        <p class="text-center">Manage company-related tasks effectively.</p>
+        
+        <h3>Add a New Job Posting</h3>
+        <form action="/crc/post-job" method="POST">
+            <div class="form-group">
+                <label for="title">Job Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter job title" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Job Description</label>
+                <textarea class="form-control" id="description" name="description" rows="4" placeholder="Enter job description" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="salary">Salary range</label>
+                <textarea class="form-control" id="salary" name="salary" placeholder="Enter Salary range" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="company">Company Name</label>
+                <input type="text" class="form-control" id="company" name="company" placeholder="Enter company name" required>
+            </div>
+          
+           <div class="btnn">
+            <button type="submit" class="btn btn-primary">Post Job</button>
+           </div>
+        </form>
+
+        <h2 class="mt-5">Job Postings</h2>
+        <% if (jobs && jobs.length > 0) { %>
+            <% jobs.forEach(job => { %>
+                <div class="card">
+                    <div class="card-header">
+                        <h5><%= job.title %></h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Company:</strong> <%= job.company %></p>
+                        <p><strong>Description:</strong> <%= job.description %></p>
+                        <p><strong>Salary Range:</strong> <%= job.salary %></p>
+                        <p><strong>Applicants:</strong> <%= job.applicants.length %></p>
+                        <a href="/crc/view-applicants/<%= job.id %>" class="btn btn-info btn-sm">View Applicants</a>
+                        <form action="/crc/delete-job/<%= job.id %>" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="alert alert-warning text-center" role="alert">
+                No job postings available.
+            </div>
+        <% } %>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

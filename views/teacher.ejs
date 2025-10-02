@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: rgb(83, 83, 114);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Sidebar Navbar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 250px;
+            background-color: #100f0f;
+            padding: 20px;
+            color: #fff;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #ff7e5f;
+        }
+
+        .dashboard-link {
+            font-weight: bold;
+            color: #FFD700; /* Gold color to make it stand out */
+        }
+
+        /* Filter Form inside Sidebar */
+        .filter-form {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-direction: column;
+        }
+
+        .filter-form select,
+        .filter-form button {
+            padding: 8px 15px;
+            font-size: 1rem;
+            background-color: #ff7e5f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .filter-form select:hover,
+        .filter-form button:hover {
+            background-color: #ff5733;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 270px; /* Offset by the width of sidebar */
+            padding: 20px;
+        }
+
+        h1, h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: black;
+        }
+
+        table th,
+        table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #333;
+            color: white;
+            font-weight: 600;
+        }
+
+        table td {
+            background-color: #f4f4f4;
+        }
+
+        table tr:hover {
+            background-color: rgba(255, 87, 34, 0.1);
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #f4f4f4;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 220px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .filter-form {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                box-shadow: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding-top: 80px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            table th, table td {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Left Sidebar Navbar -->
+    <div class="sidebar">
+        <a href="/teacher/dashboard" class="dashboard-link">Teacher Dashboard</a>
+        <a href="/jobs" class="jobs-link">View Job Postings</a>
+        <a href="/analytics" class="jobs-link">View Analytics</a>
+
+        <!-- Filter Form in Sidebar -->
+        <form method="GET" action="/teacher/dashboard" class="filter-form">
+            <label for="branch" style="color: white;">Filter by Branch:</label>
+            <select name="branch" id="branch">
+                <!-- Loop through branches and create dropdown options -->
+                <% branches.forEach(branch => { %>
+                    <option value="<%= branch %>" 
+                        <%= branch === selectedBranch ? 'selected' : '' %> >
+                        <%= branch %>
+                    </option>
+                <% }); %>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Welcome, Teacher!</h1>
+
+        <h2>Students List</h2>
+        <% if (students && students.length > 0) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Branch</th>
+                        <th>Roll Number</th>
+                        <th>Applied Jobs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% students.forEach(student => { %>
+                        <tr>
+                            <td><%= student.username %></td>
+                            <td><%= student.branch %></td>
+                            <td><%= student.rollNumber %></td>
+                            <td><%= student.appliedJobs.length %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <p>No students found.</p>
+        <% } %>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Analytics - Smart Placement System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* General styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: rgba(255, 165, 0, 0.7);
+            margin: 0;
+            padding: 10px;
+        }
+
+        h1 {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-top: 15px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-gap: 20px;
+            max-width: 1200px;
+            padding: 20px;
+            height: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Chart containers */
+        .chart-container {
+            background-color: #1c1c1c;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: auto !important;
+            border-radius: 8px;
+        }
+
+        /* Styling for Pie charts */
+        .pie-chart {
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #1c1c1c;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Media query for responsiveness */
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .container {
+                grid-template-columns: 1fr 1fr;
+                padding: 10px;
+            }
+
+            .chart-container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Heading for the page -->
+        <h1>Smart Placement System</h1>
+        <h2>Placement Analytics Dashboard</h2>
+
+        <!-- Placement Trend Over Time -->
+        <div class="chart-container">
+            <h2>Placement Trend Over Time</h2>
+            <canvas id="placementTrend"></canvas>
+        </div>
+
+        <!-- Placement by Branch -->
+        <div class="chart-container">
+            <h2>Placement by Branch</h2>
+            <canvas id="placementByBranch"></canvas>
+        </div>
+
+        <!-- Placement by Company -->
+        <div class="chart-container">
+            <h2>Placement by Company</h2>
+            <canvas id="placementByCompany"></canvas>
+        </div>
+
+        <!-- Placement by Salary -->
+        <div class="chart-container">
+            <h2>Placement by Salary</h2>
+            <canvas id="salaryHistogram"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Data passed from the server
+        const statsOverTime = <%- JSON.stringify(statsOverTime) %>;  // Placement trend by month
+        let placedStudents = <%- JSON.stringify(placedStudents) %>;  // Placement by branch
+        let companies = <%- JSON.stringify(companies) %>;  // Placement by company
+    
+        // Remove any null or undefined entries from placedStudents and companies
+        placedStudents = placedStudents.filter(item => item._id !== null && item.total !== null);
+        companies = companies.filter(item => item._id !== null && item.total !== null && item.salary !== null);
+    
+        // Line Graph: Placement Trend Over Time
+        const placementTrendCtx = document.getElementById('placementTrend').getContext('2d');
+        new Chart(placementTrendCtx, {
+            type: 'line',
+            data: {
+                labels: statsOverTime.map(item => 'Month ' + item._id),
+                datasets: [{
+                    label: 'Placed Students',
+                    data: statsOverTime.map(item => item.totalPlaced),
+                    borderColor: 'rgba(0, 255, 0, 1)',  // Green color
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#ffffff'  // White Y-axis labels
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#ffffff'  // White X-axis labels
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#ffffff'  // White legend labels
+                        }
+                    }
+                }
+            }
+        });
+    
+        // Pie Chart: Placement by Branch
+        const placementByBranchCtx = document.getElementById('placementByBranch').getContext('2d');
+        new Chart(placementByBranchCtx, {
+            type: 'pie',
+            data: {
+                labels: placedStudents.map(item => item._id),
+                datasets: [{
+                    data: placedStudents.map(item => item.total),
+                    backgroundColor: [
+                        '#FF6347',  // Tomato
+                        '#3CB371',  // MediumSeaGreen
+                        '#1E90FF',  // DodgerBlue
+                        '#FFD700',  // Gold
+                        '#8A2BE2',  // BlueViolet
+                        '#FF4500'   // OrangeRed
+                    ],
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#ffffff'  // White legend labels
+                        }
+                    }
+                }
+            }
+        });
+    
+        // Pie Chart: Placement by Company
+        const placementByCompanyCtx = document.getElementById('placementByCompany').getContext('2d');
+        new Chart(placementByCompanyCtx, {
+            type: 'pie',
+            data: {
+                labels: companies.map(item => item._id),
+                datasets: [{
+                    data: companies.map(item => item.total),
+                    backgroundColor: [
+                        '#FF6347',  // Tomato
+                        '#3CB371',  // MediumSeaGreen
+                        '#1E90FF',  // DodgerBlue
+                        '#FFD700',  // Gold
+                        '#8A2BE2',  // BlueViolet
+                        '#FF4500'   // OrangeRed
+                    ],
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#ffffff'  // White legend labels
+                        }
+                    }
+                }
+            }
+        });
+    
+        // Histogram: Placement by Salary
+        const salaryHistogramCtx = document.getElementById('salaryHistogram').getContext('2d');
+        new Chart(salaryHistogramCtx, {
+            type: 'bar',
+            data: {
+                labels: ['< 3L', '3L - 5L', '5L - 7L', '7L - 10L', '> 10L'],
+                datasets: [{
+                    label: 'Number of Placements',
+                    data: [
+                        companies.filter(company => company.salary < 3).length,
+                        companies.filter(company => company.salary >= 3 && company.salary <= 5).length,
+                        companies.filter(company => company.salary >= 5 && company.salary <= 7).length,
+                        companies.filter(company => company.salary >= 7 && company.salary <= 10).length,
+                        companies.filter(company => company.salary > 10).length
+                    ],
+                    backgroundColor: '#66BB6A',
+                    borderColor: '#388E3C',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#ffffff'  // White Y-axis labels
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#ffffff'  // White X-axis labels
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#ffffff'  // White legend labels
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    
+</body>
+</html>
